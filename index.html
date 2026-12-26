@@ -3,6 +3,9 @@
 <title>Albero genealogico di Laura Guerinoni</title>
 <meta name="claude:search" content="Albero genealogico in stile antico di Laura Guerinoni di Gorno, disegnato a inchiostro su carta invecchiata. Ogni persona ha un riquadro, su sette generazioni; il disegno si può ingrandire e trascinare. Sotto ci sono la cronologia di un nonno, un atto di matrimonio, le foto degli atti di nascita e di matrimonio, le trascrizioni complete, i documenti, l’origine dei cognomi e i prossimi passi. Detto anche pedigree, carta degli antenati o pagina di genealogia.">
 <meta name="viewport" content="width=device-width">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex,nofollow">
 <script>addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){const b=t.closest(".sh");(b||t).style.display="none"}},true)</script>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Cabin:wght@400;600&display=swap" rel="stylesheet">
@@ -19,7 +22,10 @@ header{text-align:center;padding:30px 16px 14px}header p{margin:8px auto 0;max-w
 .sz{position:relative;margin:auto;overflow:hidden}.cv{position:absolute;left:0;top:0;width:3730px;height:2832px;transform-origin:0 0}
 .cv svg{position:absolute;inset:0}
 .p{position:absolute;transform:translate(-50%,-50%);background:var(--card);color:var(--ink);border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-7px;padding:15px 11px 12px;text-align:center;text-decoration:none;line-height:1.25;font-size:17px}
-.p b{display:block;font-weight:700;font-size:20px;margin-bottom:4px}.p.s{width:166px}.p.m{width:236px}.p.m b{font-size:22px}.p.l{width:250px}.p.l b{font-size:24px}
+.p b{display:block;font-weight:700;font-size:20px;margin-bottom:4px}.p.s{width:166px}.p.m{width:236px}.p.m b{font-size:22px}.p.l{width:250px}
+.agb{position:absolute;left:50%;top:100%;transform:translate(-50%,-50%);background:var(--ox);color:#f8efd9;font:600 13px/1 "Josefin Sans",sans-serif;font-style:normal;padding:4px 8px 3px;border-radius:10px;white-space:nowrap;pointer-events:none}
+.aga{font-style:normal;color:var(--ox);font-size:14px;white-space:nowrap}
+.far .agb{display:none}.p.l b{font-size:24px}
 .p small{display:block;font-size:15px;color:var(--mid);margin-top:3px;line-height:1.2}
 .pt{width:100%;border-collapse:collapse;margin-top:20px}.pt th,.pt td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-top:1px solid var(--rule);width:25%}.pt thead th{border:0;color:var(--mid);font-weight:600}.pt tbody th{font-weight:600}
 @media(max-width:700px){.pt thead{display:none}.pt tr{display:block;border-top:1px solid var(--rule);padding:12px 0}.pt th,.pt td{display:block;width:auto;border:0;padding:2px 0}.pt td::before{content:attr(data-l) ": ";color:var(--mid)}}
@@ -327,6 +333,17 @@ h+=P.map(([x,y,c,n,r,k])=>{const e=k?'a':'div';return`<${e} class="p ${c}"${k?` 
 h+=`<a class="wed wide" href="#marriage" draggable="false" style="width:${gx[1]-gx[0]-232}px;left:${(gx[0]+gx[1])/2}px;top:${Y(125)+DY}px">Matrimonio<b>2 maggio 1915</b></a><a class="wed" href="#src-1889" draggable="false" style="width:${hx[1]-hx[0]-162}px;left:${(hx[0]+hx[1])/2}px;top:${Y(-100)+DY+of(-100,hx[0])}px">Matrimonio<b><i>17 ottobre </i>1889</b></a><a class="wed" href="#src-1895" draggable="false" style="width:198px;left:${(hx[2]+hx[3])/2}px;top:${Y(-100)+DY}px">Matrimonio<b><i>8 dicembre </i>1895</b></a><a class="wed wide" href="#src-1925" draggable="false" style="width:${gx[3]-gx[2]-162}px;left:${(gx[2]+gx[3])/2}px;top:${Y(125)+DY}px">Matrimonio<b>30 agosto 1925</b></a><a class="wed" href="#src-1900" draggable="false" style="width:198px;left:${(hx[4]+hx[5])/2}px;top:${Y(-100)+DY+of(-100,hx[4])}px">Matrimonio<b><i>25 novembre </i>1900</b></a><a class="wed" href="#src-1893" draggable="false" style="width:198px;left:${(hx[6]+hx[7])/2}px;top:${Y(-100)+DY+of(-100,hx[6])}px">Matrimonio<b><i>31 dicembre </i>1893</b></a><a class="wed up" href="#src-1869" draggable="false" style="width:170px;left:${(ox[4]+ox[5])/2}px;top:${Y(-232)+DY}px">Matrimonio<b><i>29 agosto </i>1869</b></a><a class="wed up" href="#src-1907" draggable="false" style="width:130px;left:${(ox[6]+ox[7])/2}px;top:${Y(-237)+DY}px">Matrimonio<b>1870</b></a><a class="wed up" href="#src-1869l" draggable="false" style="width:170px;left:${(ox[14]+ox[15])/2}px;top:${Y(-211)+DY}px">Matrimonio<b><i>14 gennaio </i>1869</b></a>`;
 h+=SB.map(([x,y,w,t,k,l,n,,c])=>`<a class="sib${c?' '+c:''}" href="#${k}" draggable="false" style="width:${w}px;left:${x}px;top:${Y(y)+DY}px"><b>${t}</b>${l.map(([a,d,m,q,f,g,s])=>{const im=(f,g)=>f?`<img class="sf${g?' un':''}" src="${f}" alt="" draggable="false">`:'',tx=(a,d,m,q)=>`${a}${q=='u'?' ?':''}<br><small${q=='d'?' class="q"':''}>(${d})</small>${m?`<br><small${q=='d'?' class="q"':''}>${m}</small>`:''}`;return s?`<span class="cpl"><span>${im(f,g)}${tx(a,d,m,q)}</span><span>${im(s[3],s[4])}${tx(s[0],s[1],s[2])}</span></span>`:`<span${q=='u'?' class="unc"':f?' class="ph"':''}>${im(f,g)}${tx(a,d,m,q)}</span>`}).join('')}${n?`<em>${n}</em>`:''}</a>`).join('');
 cv.innerHTML=h;
+const AGM={gen:1,feb:2,mar:3,apr:4,mag:5,giu:6,lug:7,ago:8,set:9,ott:10,nov:11,dic:12};
+const AGp=t=>{t=t.trim().toLowerCase();const ca=/circa|verso|\[\?\]/.test(t);t=t.replace(/circa|verso il|verso|\[\?\]/g,' ').replace(/\s+/g,' ').trim();
+if(!t||/^(\?|dopo|prima|tra|entro|non|date|nat)/.test(t))return null;let m=t.match(/^(\d{4}) o (\d{4})$/);if(m)return{y1:+m[1],y2:+m[2],ca};
+m=t.match(/^(?:(\d{1,2})°? )?(?:([a-zà]+)\.? ?)?(\d{4})?$/);if(!m||(!m[3]&&!(m[1]&&m[2])))return null;let mo=0;if(m[2]){mo=AGM[m[2].slice(0,3)];if(!mo)return null}
+const y=m[3]?+m[3]:null;return{y1:y,y2:y,mo,da:m[1]?+m[1]:0,ca}};
+const AG=(txt,unc)=>{const t=txt.replace(/[()]/g,' ').replace(/\s+/g,' ').trim();if(/anni|anno|mesi|giorni|settiman/.test(t))return'';
+const k=t.split(/ ?– ?/);if(k.length!==2)return'';const b=AGp(k[0]),d=AGp(k[1].split(',')[0]);if(!b||!d||d.y1===null)return'';if(b.y1===null)b.y1=b.y2=d.y1;let lo,hi;
+if(b.y1!==b.y2)lo=hi=d.y1-b.y2;else if(b.mo&&d.mo&&b.da&&d.da)lo=hi=d.y1-b.y1-(d.mo<b.mo||(d.mo===b.mo&&d.da<b.da)?1:0);
+else if(b.mo&&d.mo&&b.mo!==d.mo)lo=hi=d.y1-b.y1-(d.mo<b.mo?1:0);else{lo=d.y1-b.y1-1;hi=d.y1-b.y1}
+if(hi<1&&b.y1===b.y2&&b.mo&&d.mo&&b.da&&d.da){const n=(d.y1-b.y1)*12+d.mo-b.mo-(d.da<b.da?1:0);return n>=1?`${n} ${n===1?'mese':'mesi'}`:''}if(hi<1||hi>110)return'';if(lo<1)lo=hi;const ca=b.ca||d.ca||unc;return`${ca?'circa ':''}${lo===hi?hi:lo+' o '+hi} ${lo===1&&hi===1?'anno':'anni'}`};
+cv.querySelectorAll('.p .dt, .sib small').forEach(e=>{const t=e.textContent.trim();if(!/^\(.*–.*\)$/s.test(t))return;const a=AG(t,!!e.querySelector('.q')||e.classList.contains('q'));if(!a)return;if(e.classList.contains('dt')){e.closest('.p').insertAdjacentHTML('beforeend',`<i class="agb">${a}</i>`);return}const br=e.previousElementSibling;if(br&&br.tagName==='BR')br.insertAdjacentHTML('beforebegin',`<i class="aga"> · ${a}</i>`)});
 cv.addEventListener('click',e=>{const b=e.target.closest('.fa');if(!b)return;e.preventDefault();e.stopPropagation();const s=b.parentNode,im=[...s.querySelectorAll('img')],i=im.findIndex(x=>!x.classList.contains('off')),j=(i+(+b.dataset.d)+im.length)%im.length;im[i].classList.add('off');im[j].classList.remove('off');s.querySelector('.fn').textContent=(j+1)+'/'+im.length});
 let k=1,touched=false;const fit=()=>Math.min(vp.clientWidth/W,vp.clientHeight/H);
 const d0=matchMedia('(pointer:coarse)').matches?devicePixelRatio:devicePixelRatio>=1.9?2:1;const lv=()=>{const e=k*(window.visualViewport?visualViewport.scale:1)*devicePixelRatio/d0;cv.className='cv '+(k<=fit()*1.08&&e<.5?'far':e<.33?'mid':'near')};addEventListener('resize',lv);if(window.visualViewport)visualViewport.addEventListener('resize',lv);
