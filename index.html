@@ -147,6 +147,20 @@ html:has(#st[open]){overflow:hidden}
 .stw button:hover b{text-decoration:underline}
 .stw small{display:block;color:var(--mid)}
 .st0{color:var(--mid)}
+.mps{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 16px}
+.mp{flex:1 1 300px;min-width:0;margin:0;border:1px solid var(--rule);background:#fffdf7}
+.mp figcaption{padding:6px 10px;font:600 15px/1.3 Cabin,sans-serif;color:var(--mid);border-bottom:1px solid var(--rule)}
+.mpc{position:relative;height:280px;overflow:hidden;background:#ebe5d6}
+.mpc img{position:absolute;width:256px;height:256px;max-width:none;margin:0;border:0;outline:0;filter:sepia(.3) saturate(.8)}
+.mpm{position:absolute;z-index:1;width:26px;height:26px;margin:-13px 0 0 -13px;box-sizing:border-box;border:2px solid #fffdf7;border-radius:50%;background:var(--ox);color:#fff;font:700 13px/22px Cabin,sans-serif;text-align:center;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.mpa{position:absolute;z-index:1;right:0;bottom:0;padding:1px 6px;background:rgba(255,253,247,.85);color:var(--mid);font-size:11px}
+.mpl{list-style:none;margin:0;padding:0;max-width:75ch}
+.mpl>li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dotted var(--rule)}
+.mpn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ox);color:#fff;font:700 13px/26px Cabin,sans-serif;text-align:center}
+.mpl ul{list-style:none;margin:2px 0 4px;padding:0}
+.mpl i{color:var(--ox);font-style:normal;font-weight:600}
+.mpl a{font-size:15px}
+.mpx{color:var(--mid);font-size:15px}
 .stk a{display:inline-block;margin-top:26px;padding:10px 16px;border:2px solid var(--ink);color:inherit;font-weight:600;text-decoration:none}
 .stk a:hover{background:var(--ink);color:var(--card)}
 @media(max-width:560px){.sti>img{width:84px;height:105px}.stt li{grid-template-columns:1fr;gap:0}}
@@ -1302,17 +1316,136 @@ const st=document.getElementById('st'),stb=document.getElementById('stb'),stn=do
 const Sp=t=>(t||'').trim().replace(/^\(|\)$/g,'');
 const Shl=R=>(R||[]).map(([x,y,w,h])=>`<i class="hl" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></i>`).join('');
 const Sdoc=([w,t,im,x,f,L])=>`<figure class="sd"><figcaption><b>${w} · ${t}</b>${x?`<span>${x}</span>`:''}${f||(L&&L.length)?`<small>${f||''}${L&&L.length?(f?': ':'')+L.map(([a,u])=>`<a href="${u}">${a}</a>`).join(' · '):''}</small>`:''}</figcaption>${im&&im.length?`<div class="sdg">${im.map(i=>{const[g,R]=typeof i=='string'?[i,[]]:i;return`<button type="button" class="sdi" title="Ingrandisci" data-hl="${JSON.stringify(R||[])}"><span class="sdw"><img src="${g}" alt="${t}, ${w}">${Shl(R)}</span></button>`}).join('')}</div>`:''}</figure>`;
+const PL={
+gorno:[45.8629,9.8434,'Gorno','Gorno BG'],
+sgio:[45.8639,9.8548,'San Giovanni, Gorno'],
+sant:[45.8622,9.8494,'Sant’Antonio, Gorno'],
+cav:[45.8650,9.8471,'Cavagnoli, Gorno'],
+vill:[45.8623,9.8427,'Villassio, Gorno'],
+erd:[45.8612,9.8409,'Erdeno, Gorno'],
+corn:[45.8639,9.8445,'Cornello, Gorno'],
+oneta:[45.8749,9.8037,'Oneta','Oneta BG'],
+cass:[45.9668,9.6121,'Cassiglio','Cassiglio BG'],
+thayer:[37.9012,-81.0309,'Thayer, West Virginia','Thayer, WV'],
+stjohn:[45.2728,-66.0628,'Saint John, Canada','Saint John, New Brunswick'],
+nyc:[40.7033,-74.0170,'New York','New York'],
+ellis:[40.6986,-74.0420,'Ellis Island, New York','Ellis Island'],
+oxford:[40.8042,-74.9969,'Oxford, New Jersey','Oxford, NJ'],
+zdana:[48.6024,21.3494,'Ždaňa (Zsadány)','Ždaňa, Slovakia'],
+ncaj:[48.6660,21.3985,'Nižný Čaj (Alsó Csáj)','Nižný Čaj, Slovakia'],
+vcaj:[48.6860,21.3952,'Vyšný Čaj (Felső Csáj)','Vyšný Čaj, Slovakia'],
+byster:[48.7077,21.3466,'Byster (Beszter)','Byster, Sady nad Torysou, Slovakia'],
+bohd:[48.6569,21.3997,'Bohdanovce (Garbócbogdány)','Bohdanovce, Slovakia'],
+barca:[48.6766,21.2660,'Barca (Bárca)','Košice-Barca, Slovakia'],
+krasna:[48.6704,21.3152,'Krásna (Széplak)','Košice-Krásna, Slovakia'],
+olsva:[48.7051,21.4125,'Olšovany (Olsva)','Olšovany, Slovakia'],
+vajk:[48.7830,21.3224,'Vajkovce (Vajkócz)','Vajkovce, Slovakia'],
+cana:[48.6098,21.3261,'Čaňa (Csány)','Čaňa, Slovakia']};
+const LU={
+'Emilio Mario Guerinoni':[['sgio','1916','Nasce in Via S. Giovanni 216'],['gorno','','Vive in Via Del Canevaro 4, con Caterina: la via non è segnata sulla mappa']],
+'Caterina Quistini':[['gorno','','Vive in Via Del Canevaro 4, con Emilio Mario: la via non è segnata sulla mappa']],
+'Emilio Guerinoni':[['sgio','1890','Nasce in contrada S. Giovanni, forse al n. 327 [?]'],['sgio','1916–1920','Vive in Via S. Giovanni: n. 216 nel 1916, forse n. 340 [?] nel 1919 e nel 1920'],['stjohn','1920','Il 19 dicembre sbarca a Saint John, in Canada'],['thayer','1920–1928','Minatore di carbone, con casa a Thayer; casella postale 35'],['nyc','1925 e 1928','Arriva a New York dopo i ritorni a Gorno'],['gorno','dal 1928','Di nuovo a Gorno, fino alla morte nel 1966']],
+'Teresa Guerinoni':[['cav','1896','Nasce in contrada Cavagnoli 275'],['sgio','dal 1915','Vive in Via S. Giovanni, con Emilio']],
+'Dionisio Quistini':[['gorno','','Nasce e vive a Gorno']],
+'Angela Zanotti':[['sant','1906','Nasce in contrada S. Antonio 278'],['corn','1936','Muore in frazione Cornello 65 [?]']],
+'Antonio Quistini':[['vill','','Nasce in contrada Villassio 31'],['corn','1902–1913','Vive in contrada Cornello 55']],
+'Luigia Zanotti':[['erd','','Nasce in contrada Erdeno 121 [?]'],['corn','1902–1913','Vive in contrada Cornello 55, con Antonio']],
+'Giovanni Zanotti':[['sant','1896–1906','Vive in contrada S. Antonio: n. 253 nel 1896, n. 278 nel 1902 e nel 1906'],['gorno','','Muore in località Cedrini [?], che non è segnata sulla mappa']],
+'Maria Luiselli':[['sant','','Vive in contrada S. Antonio, con Giovanni']],
+'Bonifacio Quistini':[['vill','1875','Vive in contrada Villassio 31']],
+'Carolina Epis':[['oneta','','Nasce a Oneta'],['vill','1875','Vive in contrada Villassio 31, con Bonifacio'],['corn','','Muore in Via Cornello']],
+'Luigi Zanotti':[['erd','1882','Vive in contrada Erdeno 121 [?]']],
+'Maria Maringoni':[['erd','1882','Vive in contrada Erdeno 121 [?]; muore in contrada Erdeno 152']],
+'Giovanni Zanotti, il vecchio':[['gorno','','Vive a Gorno']],
+'Catterina Anesa':[['gorno','','Vive a Gorno']],
+'Gio Andrea Luiselli':[['gorno','','Vive a Gorno']],
+'Rosa Maringoni':[['gorno','','Vive a Gorno']],
+'Gherardo Guerinoni':[['gorno','','Vive a Gorno']],
+'Catterina Meloncelli':[['gorno','','Vive a Gorno']],
+'Lucia Furia':[['gorno','','Vive a Gorno']],
+'Elia Guerinoni':[['sgio','1890','Vive in contrada S. Giovanni; muore in Via S. Giovanni']],
+'Ernesta Varischetti':[['sgio','1890','Vive in contrada S. Giovanni, con Elia; muore a S. Giovanni']],
+'Angelo Benedetto Guerinoni':[['cav','1896–1906','Vive in contrada Cavagnoli'],['sgio','1909','Vive in Via S. Giovanni'],['gorno','1911','Vive allo Zucco, dove muore: la località non è segnata sulla mappa']],
+'Santina Gibellini':[['erd','','Nasce in contrada Erdeno'],['cav','1896–1906','Vive in contrada Cavagnoli, con Angelo'],['sgio','1909','Vive in Via S. Giovanni'],['gorno','1911–1931','Allo Zucco nel 1911, a Gorno nel 1931']],
+'Giovanni Lodovico Guerinoni':[['gorno','','Muore in località Fugallo 95 [?], che non è segnata sulla mappa']],
+'Maria Angela Abbadini':[['vill','','Muore in Via Villassio 33 [?]']],
+'Giovanni Aurelio Varischetti':[['vill','1868','Vive in contrada Villassio; muore al n. 22 [?]']],
+'Elisabetta Quistini':[['vill','','Muore in contrada Villassio 3']],
+'Giovanni Guerinoni':[['sgio','1870–1876','Vive in contrada S. Giovanni'],['cav','dal 1878','Vive in contrada Cavagnoli 275']],
+'Teresa Quistini':[['sgio','1870–1876','Vive in contrada S. Giovanni, con Giovanni'],['cav','dal 1878','Vive in contrada Cavagnoli 275, dove muore [?]']],
+'Pietro Quistini':[['sant','1896','Vive e muore in contrada S. Antonio 260']],
+'Celestina Regazzoni':[['cass','','Nasce a Cassiglio, in Val Brembana'],['sant','1891','Vive e muore in contrada S. Antonio 260']],
+'Anna Maria Meloncelli':[['sgio','1873','Muore in contrada S. Giovanni']],
+'Ippolito Gibellini':[['erd','1872','Vive in contrada Erdeno']],
+'Caterina Nicoli':[['erd','1872','Vive in contrada Erdeno; muore in Via Erdeno 105']],
+'Andrea Nicoli':[['vill','1877','Muore in contrada Villassio 24']],
+'Francesco Abbadini':[['sgio','1875','Muore in contrada S. Giovanni']],
+'Josef Fodor':[['zdana','1902','Nasce a Ždaňa'],['zdana','1930','Vive nella casa 33, la casa del padre, con Alžbeta e i figli']],
+'Alžbeta Fodorová':[['ncaj','1905 [?]','Nasce a Nižný Čaj; nel 1930 la casa dei Lovász è la 13'],['zdana','dal 1921 [?]','Vive a Ždaňa; nel 1930 nella casa 33']],
+'Jozef Fodor':[['zdana','1879','Nasce nella casa 31'],['zdana','1903','Si sposa con Mária'],['zdana','1930','È il proprietario della casa 33']],
+'Mária Fodorová':[['cana','1882','Nasce a Čaňa [?]'],['zdana','1903–1930','Si sposa a Ždaňa; nel 1930 vive nella casa 33']],
+'József Fodor':[['zdana','1839','Battezzato a Ždaňa'],['zdana','1861','Vive nella casa 12'],['zdana','1877–1882','Vive nella casa 31']],
+'Erzsébet Balázs':[['zdana','1843','Nasce a Ždaňa'],['zdana','1877–1882','Vive nella casa 31; muore nel 1882']],
+'György Fodor':[['zdana','1848','Contadino a Ždaňa, dove muore']],
+'Mária Dudás':[['zdana','1832–1863','Vive a Ždaňa; nel 1861 la famiglia è nella casa 12']],
+'János Balázs':[['zdana','','Contadino a Ždaňa']],
+'Erzsébet Császár':[['zdana','','Vive a Ždaňa']],
+'Ján Azari':[['ncaj','1910','Nasce a Nižný Čaj'],['ncaj','1930','Vive nella casa 5, con i genitori e il fratello Ondrej']],
+'Mária Azariová':[['byster','1918','Nasce a Byster'],['byster','1930','Vive nella casa 71, con i genitori']],
+'Ján Azari\u200b':[['ncaj','1883','Nasce nella casa 11'],['ellis','1910 e 1922','Arriva a Ellis Island'],['oxford','1910–1922','Lavora qui più volte, dal cognato György Mihók'],['ncaj','1930','Vive nella casa 5, con la moglie e i figli']],
+'Alžbeta Azariová':[['byster','1890','Nasce a Byster'],['ncaj','dal 1907','Vive a Nižný Čaj; nel 1930 nella casa 5']],
+'Ján Balla':[['byster','1879','Nasce nella casa 48'],['byster','1930','Proprietario della casa 71']],
+'Alžbeta Ballová':[['byster','1882','Nasce nella casa 44'],['byster','1930','Vive nella casa 71, con il marito e i figli']],
+'András Azari':[['ncaj','1874–1891','Contadino; i figli nascono nelle case 17, 18, 11 e 13'],['bohd','','La parrocchia riformata dei battesimi']],
+'Erzsébet Ferencz':[['ncaj','1874–1891','I figli nascono nelle case 17, 18, 11 e 13'],['bohd','','La parrocchia riformata dei battesimi']],
+'István Balla':[['byster','1856','Nasce nella casa 48'],['byster','1888','Vive nella casa 38']],
+'Borbála Hertneki':[['byster','1856','Nasce nella casa 46'],['byster','1888','Vive nella casa 38, con István']],
+'János Balla':[['byster','1820','Nasce a Byster'],['byster','1856–1892','Vive nella casa 48, dove muore nel 1892']],
+'Erzsébet Horváth':[['olsva','1819','Nasce ad Alsó Olsva'],['byster','1839–1885','Vive nella casa 48, dove muore nel 1885']],
+'János Balla\u200b':[['byster','1819','Si sposa e vive a Byster']],
+'Mária Hornyák':[['byster','1819','Si sposa e vive a Byster']],
+'János Horváth':[['olsva','1805','Si sposa e vive ad Alsó Olsva']],
+'Erzsébet Kuzsák':[['byster','','Viene da Byster'],['olsva','dal 1805','Vive ad Alsó Olsva']],
+'János Hertneki':[['byster','1858','Nasce nella casa 23'],['barca','1882','Si sposa a Bárca, la parrocchia della sposa'],['byster','1882–1893','Vive nelle case 44, 24, 22 e 23']],
+'Anna Mura':[['krasna','1861','Nasce nella casa 8 di Széplak'],['barca','1861 e 1882','Battezzata e poi sposata a Bárca'],['byster','1882–1893','Vive a Byster; nel 1893 nella casa 23']],
+'György Hertneki':[['byster','1823','Battezzato a Byster'],['byster','1856–1889','Vive nella casa 46']],
+'Erzsébet Gedra':[['byster','1822 [?]','Battezzata a Byster'],['byster','1856–1889','Vive nella casa 46, dove muore nel 1889']],
+'János Hertneki\u200b\u200b':[['byster','1817','Nasce a Byster'],['vcaj','1843','Sposa Erzsébet Ferencz di Felső Csáj, forse lì [?]'],['byster','1873','Vive nella casa 23, dove muore']],
+'Mária Bodnár':[['byster','1833 [?]','Battezzata a Byster; da ragazza nella casa 16, da sposata nella casa 23']],
+'András Mura':[['krasna','1861–1868','Contadino a Széplak, nelle case 8 e 9'],['barca','','La parrocchia riformata']],
+'Mária Medve':[['krasna','1861–1868','Vive a Széplak, nelle case 8 e 9'],['barca','','La parrocchia riformata']],
+'János Hertneki\u200b':[['byster','1807','Si sposa e vive a Byster'],['vajk','','“Vajkócz” [?] nella colonna della provenienza: forse lui, forse la sposa']],
+'Borbála Halász':[['byster','1807','Si sposa e vive a Byster'],['vajk','','“Vajkócz” [?] nella colonna della provenienza: forse lei, forse lo sposo']],
+'János Gedra':[['byster','1812','Si sposa e vive a Byster; forse muore nel 1860 nella casa 14 [?]']],
+'Anna Hertneki':[['byster','1812–1834','Si sposa e vive a Byster, dove muore nel 1834']],
+'János Hertneki\u200b\u200b\u200b':[['byster','1817','Si sposa a Byster; vive nella casa 23']],
+'Erzsébet Komár':[['byster','1817–1831','Vive a Byster, dove muore di colera nel 1831']],
+'István Hertneki Bodnár':[['byster','1826–1854','Vive nella casa 16, dove muore nel 1854']],
+'Anna Sipos':[['byster','1826–1883','Vive a Byster; muore nella casa 36 nel 1883']]};
+const MR={it:['In Italia',16,15],sk:['In Slovacchia, vicino a Košice',12,12],us:['In America',9,6]};
+const Mreg=p=>p[1]<-30?'us':p[1]>15?'sk':'it';
+const Mg=k=>{const p=PL[k];return'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[3]||p[0]+','+p[1])};
+const Mhtml=key=>{const L=LU[key];if(!L)return'';const ord=[],by={};L.forEach(([k,y,t])=>{if(!by[k]){by[k]=[];ord.push(k)}by[k].push([y,t])});
+const regs=[...new Set(ord.map(k=>Mreg(PL[k])))];
+return`<h3>Dove visse</h3><div class="mps">${regs.map(r=>`<figure class="mp"><figcaption>${r=='it'&&ord.every(k=>Mreg(PL[k])!='it'||/Gorno$/.test(PL[k][2]))?'A Gorno':MR[r][0]}</figcaption><div class="mpc" data-r="${r}" data-k="${ord.map((k,i)=>k+':'+(i+1)).filter(x=>Mreg(PL[x.split(':')[0]])==r).join(' ')}"></div></figure>`).join('')}</div><ol class="mpl">${ord.map((k,i)=>`<li><span class="mpn">${i+1}</span><div><b>${PL[k][2]}</b><ul>${by[k].map(([y,t])=>`<li>${y?`<i>${y}</i> `:''}${t}</li>`).join('')}</ul><a href="${Mg(k)}" target="_blank" rel="noopener">Apri in Google Maps</a></div></li>`).join('')}</ol><p class="mpx">I punti segnano la contrada o il paese, non la casa: i numeri di casa degli atti non sono i numeri civici di oggi.</p>`};
+const Mx=(g,z)=>(g+180)/360*256*2**z,My=(a,z)=>{const s=Math.sin(a*Math.PI/180);return(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256*2**z};
+const Mdraw=root=>root.querySelectorAll('.mpc').forEach(c=>{const W=c.clientWidth,H=c.clientHeight,[,zmax,z1]=MR[c.dataset.r],K=c.dataset.k.split(' ').map(x=>x.split(':')),pad=34;if(!W)return;
+let z=z1;if(K.length>1)for(z=zmax;z>2;z--){const X=K.map(([k])=>Mx(PL[k][1],z)),Y=K.map(([k])=>My(PL[k][0],z));if(Math.max(...X)-Math.min(...X)<=W-2*pad&&Math.max(...Y)-Math.min(...Y)<=H-2*pad)break}
+const X=K.map(([k])=>Mx(PL[k][1],z)),Y=K.map(([k])=>My(PL[k][0],z)),ox=Math.round((Math.max(...X)+Math.min(...X)-W)/2),oy=Math.round((Math.max(...Y)+Math.min(...Y)-H)/2),n=2**z;
+let h='';for(let tx=Math.floor(ox/256);tx<=Math.floor((ox+W)/256);tx++)for(let ty=Math.max(0,Math.floor(oy/256));ty<=Math.min(n-1,Math.floor((oy+H)/256));ty++)h+=`<img src="https://tile.openstreetmap.org/${z}/${(tx%n+n)%n}/${ty}.png" alt="" style="left:${tx*256-ox}px;top:${ty*256-oy}px">`;
+c.innerHTML=h+K.map(([k,i],j)=>`<a class="mpm" href="${Mg(k)}" target="_blank" rel="noopener" title="${PL[k][2]}" style="left:${Math.round(X[j]-ox)}px;top:${Math.round(Y[j]-oy)}px">${i}</a>`).join('')+'<a class="mpa" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>'});
+addEventListener('resize',()=>{if(st.open)Mdraw(stb)});
 const Sshow=(key,o)=>{const s=ST[key]||{};
 stn.innerHTML=o.name;stc.textContent=o.ctx||'';
 stb.innerHTML=`<div class="sti">${o.face?`<img src="${o.face}" alt="">`:''}<div>${o.dates?`<p class="std">${o.dates}${o.age?` · ${o.age}`:''}</p>`:''}${o.role?`<p class="str">${o.role}</p>`:''}${o.lines&&o.lines.length?`<ul class="stl">${o.lines.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${o.unc?'<p class="stu">Non ancora confermato</p>':''}</div></div>`
 +(o.list||'')
-+(s.v?`<h3>La sua storia</h3><div class="sts">${s.v}</div>`:'')
++(s.v?`<h3>La sua storia</h3><div class="sts">${s.v}</div>`:'')+Mhtml(key)
 +(o.signs&&o.signs.length?`<h3>Firme</h3><div class="stf">${o.signs.map(i=>`<img src="${i}" alt="Firma">`).join('')}</div>`:'')
 +(s.d&&s.d.length?`<h3>Documenti</h3>${s.d.map(Sdoc).join('')}`:'')
 +(!o.list&&!s.v&&!(s.d&&s.d.length)?'<p class="st0">La sua storia e i suoi documenti non sono ancora in questa finestra: per ora sono nella scheda più in basso.</p>':'')
 +(o.k?`<p class="stk"><a href="#${o.k}">Leggi la scheda completa</a></p>`:'');
 stb.querySelectorAll('.sdi img').forEach(i=>{const f=()=>{const r=i.naturalWidth/i.naturalHeight;if(r)i.closest('.sdi').style.flex=`${r} 1 ${Math.round(r*330)}px`};i.complete?f():i.addEventListener('load',f)});
-if(!st.open)st.showModal();st.scrollTop=0;stb.Sk=key;Vset(o.name,s.v?stb.querySelector('.sts'):null)};
+if(!st.open)st.showModal();st.scrollTop=0;Mdraw(stb);stb.Sk=key;Vset(o.name,s.v?stb.querySelector('.sts'):null)};
 const Pbox=b=>{const ro=b.querySelector('.ro'),c=ro?ro.cloneNode(true):document.createElement('span'),lines=[...c.querySelectorAll('small')].map(x=>{x.remove();return x.innerHTML});
 [...b.children].filter(x=>x.tagName==='SMALL').forEach(x=>lines.push(x.innerHTML));
 Sshow(b.dataset.n,{name:b.querySelector('b').innerHTML,dates:Sp(b.querySelector('.dt')?.textContent),age:b.querySelector('.agb')?.textContent||'',role:c.innerHTML.trim(),lines,face:b.querySelector('.face')?.getAttribute('src'),signs:[...b.querySelectorAll('.fs img')].map(i=>i.getAttribute('src')),k:(b.getAttribute('href')||'').slice(1)})};
