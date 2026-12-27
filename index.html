@@ -150,6 +150,44 @@ html:has(#st[open]){overflow:hidden}
 .stk a{display:inline-block;margin-top:26px;padding:10px 16px;border:2px solid var(--ink);color:inherit;font-weight:600;text-decoration:none}
 .stk a:hover{background:var(--ink);color:var(--card)}
 @media(max-width:560px){.sti>img{width:84px;height:105px}.stt li{grid-template-columns:1fr;gap:0}}
+/* timeline Gorno / America nella storia */
+.gt{margin:22px 0 26px;padding:16px 18px 12px;background:#fffdf7;border:1px solid var(--rule)}
+.gt-t{margin:0 0 8px;font:700 19px/1.2 "Josefin Sans",sans-serif}
+.gt-k{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;font-size:14px;line-height:1.3;color:var(--mid)}
+.gt-k span{display:flex;align-items:center;gap:7px}
+.gt-k i{display:inline-block;width:22px;height:12px;border-radius:2px}
+.gt-k i.gt-fi{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.gt-k i.gt-fi.gt-ap{box-sizing:border-box;background:#fffdf7;border:2px solid var(--ink)}
+.gt-go{background:#5b4735}
+.gt-am{background:var(--ox)}
+.gt-un{box-sizing:border-box;background:repeating-linear-gradient(135deg,rgba(91,71,53,.5) 0 2px,transparent 2px 6px);border:1px dashed rgba(91,71,53,.7)}
+.gt-s{overflow-x:auto;padding-bottom:4px}
+.gt-h{display:none;margin:-4px 0 10px;font-size:13px;color:var(--mid)}
+@media(max-width:700px){.gt-h{display:block}.gt{padding-inline:12px}}
+.gt-c{position:relative;min-width:640px;padding-left:78px}
+.gt-g{position:absolute;left:78px;right:0;top:0;bottom:0;pointer-events:none}
+.gt-g span{position:absolute;top:22px;bottom:0;border-left:1px dotted var(--rule)}
+.gt-g b{position:absolute;top:-22px;left:0;transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--mid)}
+.gt-y{height:22px}
+.gt-r{position:relative}
+.gt-n{height:19px;font-size:12.5px;line-height:19px;color:var(--mid);white-space:nowrap}
+.gt-n span{position:absolute;top:0}
+.gt-n span.gt-ce{transform:translateX(-50%)}
+.gt-b{height:26px;margin:3px 0}
+.gt-l{position:absolute;left:-78px;top:0;width:72px;font:600 14px/26px Cabin,sans-serif;color:var(--ink)}
+.gt-b span{position:absolute;top:0;height:100%;box-sizing:border-box;border-radius:2px;color:#fff;font-size:12.5px;line-height:26px;padding:0 7px;overflow:hidden;white-space:nowrap}
+.gt-f{margin-top:8px}
+.gt-f .gt-l{line-height:20px}
+.gt-w{position:relative;height:21px}
+.gt-w i{position:absolute;top:9.5px;height:2px;background:var(--ink)}
+.gt-w i.gt-on{background:linear-gradient(90deg,var(--ink) 80%,rgba(42,28,18,0))}
+.gt-w i.gt-nk{height:0;border-top:2px dotted var(--ink);background:none}
+.gt-w i.gt-x{width:2px;height:11px;top:5px;margin-left:-1px}
+.gt-w span{position:absolute;top:5px;width:11px;height:11px;margin-left:-5.5px;box-sizing:border-box;border-radius:50%;background:var(--ink)}
+.gt-w span.gt-ap{background:#fffdf7;border:2px solid var(--ink)}
+.gt-w em{position:absolute;top:0;padding:0 5px;background:#fffdf7;font-style:normal;font-size:12.5px;line-height:21px;white-space:nowrap}
+.gt-w em.gt-lf{transform:translateX(-100%)}
+.gt-k i.gt-li{height:2px;border-radius:0;background:var(--ink)}
 </style></head><body>
 <div class="map"><div class="vp" id="vp" tabindex="0" role="region" aria-label="Disegno dell’albero genealogico"><div class="sz" id="sz"><div class="cv" id="cv"></div></div></div>
 <div class="z"><button id="zout" aria-label="Riduci">−</button><button id="zfit">Tutto l’albero</button><button id="zin" aria-label="Ingrandisci">+</button></div><div class="qs shut" role="search"><button id="qb" type="button" aria-label="Cerca una persona" aria-expanded="false" aria-controls="qi"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button><label class="vh" for="qi">Cerca una persona nell’albero</label><input id="qi" type="text" placeholder="Cerca un nome" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ql"><button id="qx" type="button" aria-label="Chiudi la ricerca">×</button><ul id="ql" role="listbox" aria-label="Persone trovate" hidden></ul></div></div>
@@ -1218,6 +1256,7 @@ d:[['23 gennaio 1826','Matrimonio',[['matrimonio-hertneki-sipos-1826.jpg',[[0,0,
 ['31 gennaio 1883','Morte',[['morti-hertneki-bodnar-1883-1890.jpg',[[0,0,100,26],[0,27,75,18]]]],'N. 1: “Sisó [?] Anna, néh. Hertneki Bodnár István neje”, moglie del defunto István Hertneki Bodnár, casa 36, 83 anni, morta di vecchiaia (“öregség”), sepolta il 2 febbraio.','Registri riformati di Beszter, morti 1883 n. 1, immagine 422',[['originale','https://www.familysearch.org/ark:/61903/3:1:33S7-9R73-92H6']]]]};
 /* storie: lato italiano */
 ST['Emilio Guerinoni']={v:`<p>Bisnonno di Laura, padre di Emilio Mario (1916), il nonno di Laura. All’anagrafe si chiamava Abele Lodovico Emilio, ma in paese lo chiamavano Emilio. Fece il minatore a Gorno e, per almeno otto anni, nelle miniere di carbone degli Stati Uniti, a Thayer nel West Virginia, quasi sempre insieme a Pietro Quistini, un altro minatore di Gorno.</p>
+<div class="gt" role="img" aria-label="Grafico: dove era Emilio dal 1915 al 1935. A Gorno fino a dicembre 1920, nel 1916 soldato. In America, in Pennsylvania e poi a Thayer nel West Virginia, da dicembre 1920 al 1925. A Gorno nel 1925. In America da novembre 1925 a ottobre 1927. A Gorno fino a settembre 1928. Poi di nuovo in America, e verso il 1930 di nuovo a Gorno, dove resta fino alla morte nel 1966. I figli nascono tutti a Gorno."><div class="gt-t">Gorno o America, dal 1915 al 1935</div><div class="gt-k"><span><i class="gt-go"></i>A Gorno</span><span><i class="gt-am"></i>In America</span><span><i class="gt-un"></i>Partenza o ritorno: data non precisa</span><span><i class="gt-fi"></i>Nasce un figlio, a Gorno</span><span><i class="gt-fi gt-ap"></i>Data approssimativa</span><span><i class="gt-li"></i>Anni di vita</span></div><div class="gt-h">Scorri di lato per vedere tutti gli anni →</div><div class="gt-s"><div class="gt-c"><div class="gt-g"><span style="left:4.55%"><b>1915</b></span><span style="left:27.27%"><b>1920</b></span><span style="left:50.0%"><b>1925</b></span><span style="left:72.73%"><b>1930</b></span><span style="left:95.45%"><b>1935</b></span></div><div class="gt-y"></div><div class="gt-r gt-n"><span class="gt-ce" style="left:9.32%">1916: soldato</span><span class="gt-ce" style="left:52.39%">1925</span><span class="gt-ce" style="left:64.68%">ott. 1927 – set. 1928</span></div><div class="gt-r gt-b"><b class="gt-l">Gorno</b><span class="gt-go" style="left:0.0%;width:31.45%" title="A Gorno dalla nascita, 1890, fino a dicembre 1920">dal 1890</span><span class="gt-un" style="left:48.18%;width:2.73%" title="Tornò a Gorno nel 1925: il mese non si sa"></span><span class="gt-go" style="left:50.91%;width:2.95%" title="A Gorno nel 1925"></span><span class="gt-go" style="left:62.55%;width:4.27%" title="A Gorno da ottobre 1927 a settembre 1928"></span><span class="gt-un" style="left:68.18%;width:6.82%" title="Tornò a Gorno tra il 1929 e il 1930: la data non si sa"></span><span class="gt-go" style="left:75.0%;width:25.0%" title="A Gorno fino alla morte, nel 1966">fino al 1966</span></div><div class="gt-r gt-b"><b class="gt-l">America</b><span class="gt-am" style="left:31.64%;width:16.54%" title="In America da dicembre 1920: prima in Pennsylvania, poi a Thayer, West Virginia">West Virginia</span><span class="gt-un" style="left:48.18%;width:2.73%" title="Lasciò l’America tra la fine del 1924 e l’inizio del 1925: la data non si sa"></span><span class="gt-am" style="left:54.09%;width:8.46%" title="A Thayer da novembre 1925 [?] a ottobre 1927"></span><span class="gt-am" style="left:66.91%;width:1.27%" title="A Thayer da settembre 1928"></span><span class="gt-un" style="left:68.18%;width:6.82%" title="Quando lasciò l’America l’ultima volta non si sa"></span></div><div class="gt-r gt-n"><span style="left:31.64%">dic. 1920</span><span style="left:54.09%">nov. 1925 [?]</span><span style="left:66.91%">set. 1928</span></div><div class="gt-r gt-f"><b class="gt-l">Figli</b><div class="gt-w"><i class="gt-on" style="left:9.32%;width:90.68%"></i><span style="left:9.32%"></span><em style="left:calc(9.32% + 9px)">Emilio Mario · 1916–2009</em></div><div class="gt-w"><i style="left:23.18%;width:2.32%"></i><i class="gt-x" style="left:25.5%"></i><span class="gt-ap" style="left:23.18%"></span><em style="left:calc(25.5% + 5px)">Angelo Giovanni · 1919, visse 6 mesi</em></div><div class="gt-w"><i class="gt-nk" style="left:27.68%;width:72.32%"></i><span style="left:27.68%"></span><em style="left:calc(27.68% + 9px)">Angela · 1920 – ?</em></div><div class="gt-w"><i class="gt-on" style="left:33.23%;width:66.77%"></i><span style="left:33.23%"></span><em style="left:calc(33.23% + 9px)">Orsola Eloisa, forse suor Emilia · 1921 – 1996 [?]</em></div><div class="gt-w"><i style="left:54.32%;width:3.18%"></i><i class="gt-x" style="left:57.5%"></i><span class="gt-ap" style="left:54.32%"></span><em style="left:calc(57.5% + 5px)">Angelo · 1925–1926, visse 8 mesi</em></div><div class="gt-w"><i class="gt-on" style="left:76.23%;width:23.77%"></i><span class="gt-ap" style="left:76.23%"></span><em class="gt-lf" style="left:calc(76.23% - 9px)">Pietro (Piero) · 1930 o 1931 – 2022</em></div><div class="gt-w"><i class="gt-on" style="left:82.59%;width:17.41%"></i><span class="gt-ap" style="left:82.59%"></span><em class="gt-lf" style="left:calc(82.59% - 9px)">Maria · 1931 o 1932 – 2017</em></div><div class="gt-w"><i class="gt-on" style="left:90.91%;width:9.09%"></i><span class="gt-ap" style="left:90.91%"></span><em class="gt-lf" style="left:calc(90.91% - 9px)">Clemente · 1933 o 1934 – 2018</em></div></div></div></div></div>
 <ol class="stt"><li><b>1890</b><span>Nasce il 14 luglio in contrada San Giovanni, a Gorno. È figlio di Elia Guerinoni, minatore, e di Ernesta Varischetti, i trisnonni di Laura.</span></li>
 <li><b>1915</b><span>Il 2 maggio sposa Teresa Guerinoni (1896), la bisnonna di Laura. Lei ha 19 anni e fa la contadina.</span></li>
 <li><b>1916</b><span>Il 19 gennaio nasce il primo figlio, Emilio Mario, il nonno di Laura.</span></li>
