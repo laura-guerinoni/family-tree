@@ -9,6 +9,8 @@
 <meta name="robots" content="noindex,nofollow">
 <script>addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){const b=t.closest(".sh");(b||t).style.display="none"}},true)</script>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Cabin:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <style>
 :root{color-scheme:light;--paper:#e9d8b4;--card:#f8efd9;--ink:#2a1c12;--mid:#5b4735;--rule:#b79f76;--ox:#7d1f1c}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px}
@@ -151,7 +153,8 @@ html:has(#st[open]){overflow:hidden}
 .mp{flex:1 1 300px;min-width:0;margin:0;border:1px solid var(--rule);background:#fffdf7}
 .mp figcaption{padding:6px 10px;font:600 15px/1.3 Cabin,sans-serif;color:var(--mid);border-bottom:1px solid var(--rule)}
 .mpc{position:relative;height:280px;overflow:hidden;background:#ebe5d6}
-.mpc img{position:absolute;width:256px;height:256px;max-width:none;margin:0;border:0;outline:0;filter:sepia(.3) saturate(.8)}
+.mpc img{max-width:none;margin:0;border:0;outline:0;filter:sepia(.3) saturate(.8)}
+.mpc:not(.leaflet-container) img{position:absolute;width:256px;height:256px}
 .mpm{position:absolute;z-index:1;width:26px;height:26px;margin:-13px 0 0 -13px;box-sizing:border-box;border:2px solid #fffdf7;border-radius:50%;background:var(--ox);color:#fff;font:700 13px/22px Cabin,sans-serif;text-align:center;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.45)}
 .mpa{position:absolute;z-index:1;right:0;bottom:0;padding:1px 6px;background:rgba(255,253,247,.85);color:var(--mid);font-size:11px}
 .mpl{list-style:none;margin:0;padding:0;max-width:75ch}
@@ -161,6 +164,29 @@ html:has(#st[open]){overflow:hidden}
 .mpl i{color:var(--ox);font-style:normal;font-weight:600}
 .mpl a{font-size:15px}
 .mpx{color:var(--mid);font-size:15px}
+.mpc{isolation:isolate}
+.mpc.leaflet-container{background:#ebe5d6;font:13px/1.35 Cabin,sans-serif}
+.mpw{background:none;border:0}
+.mpw .mpm{position:static;display:block;margin:0;cursor:pointer}
+.mpm.u,.mpn.u{background:#1c5480}
+.mpm.h{background:linear-gradient(90deg,var(--ox) 50%,#1c5480 50%)}
+.mpc .leaflet-popup-content-wrapper{border-radius:3px;background:#fffdf7;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.mpc .leaflet-popup-tip{background:#fffdf7}
+.mpc .leaflet-popup-content{margin:10px 16px 10px 12px;font:14px/1.35 Cabin,sans-serif;min-width:190px}
+.mpr>b{display:block;font-size:15px}
+.mpr>small{color:var(--mid)}
+.mpr ul{list-style:none;margin:6px 0 8px;padding:0;max-height:210px;overflow:auto}
+.mpr li{margin:0 0 6px}
+.mpr li i{color:var(--ox);font-style:normal;font-weight:600}
+.mpg{display:block;padding:0;border:0;background:none;color:var(--ox);font:600 14px/1.3 Cabin,sans-serif;text-align:left;text-decoration:underline;cursor:pointer}
+.mpg.u{color:#1c5480}
+.mpr li small,.mpv small{display:block;color:var(--mid);font-size:12px;font-weight:400}
+.mpv{margin:4px 0 0;font-weight:600}
+.mpc .mpr a{color:var(--ox);font-size:13px}
+.mpp.u:not(:hover):not(:focus-visible){color:#1c5480}
+.mpk{margin:0 0 10px}
+.mpb{padding:4px 10px;border:1px solid var(--ink);background:#fffdf7;color:var(--ink);font:600 14px/1.3 Cabin,sans-serif;cursor:pointer}
+.mpb:hover,.mpb:focus-visible{background:var(--ink);color:var(--card)}
 .stk a{display:inline-block;margin-top:26px;padding:10px 16px;border:2px solid var(--ink);color:inherit;font-weight:600;text-decoration:none}
 .stk a:hover{background:var(--ink);color:var(--card)}
 @media(max-width:560px){.sti>img{width:84px;height:105px}.stt li{grid-template-columns:1fr;gap:0}}
@@ -1865,18 +1891,30 @@ const LU={
 const MR={it:['In Italia',16,15],sk:['In Slovacchia, vicino a Košice',12,12],us:['In America',9,6],eu:['In Europa',7,5]};
 const Mreg=p=>p[1]<-30?'us':p[1]>15?'sk':'it';
 const Mg=k=>{const p=PL[k];return'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[3]||p[0]+','+p[1])};
-const Mhtml=key=>{const L=LU[key];if(!L)return'';const ord=[],by={};L.forEach(([k,y,t])=>{if(!by[k]){by[k]=[];ord.push(k)}by[k].push([y,t])});
-const regs=[...new Set(ord.map(k=>Mreg(PL[k])))];
-return`<h3>Dove visse</h3><div class="mps">${regs.map(r=>`<figure class="mp"><figcaption>${r=='it'&&ord.every(k=>Mreg(PL[k])!='it'||/Gorno$/.test(PL[k][2]))?'A Gorno':MR[r][0]}</figcaption><div class="mpc" data-r="${r}" data-k="${ord.map((k,i)=>k+':'+(i+1)).filter(x=>Mreg(PL[x.split(':')[0]])==r).join(' ')}"></div></figure>`).join('')}</div><ol class="mpl">${ord.map((k,i)=>`<li><span class="mpn">${i+1}</span><div><b>${PL[k][2]}</b><ul>${by[k].map(([y,t])=>`<li>${y?`<i>${y}</i> `:''}${t}</li>`).join('')}</ul><a href="${Mg(k)}" target="_blank" rel="noopener">Apri in Google Maps</a></div></li>`).join('')}</ol><p class="mpx">I punti segnano la contrada o il paese, non la casa: i numeri di casa degli atti non sono i numeri civici di oggi.</p>`};
+const MT={};
+const Mhtml=key=>{const E=LU[key];if(!E)return'';const ord=[],by={};E.forEach(([k,y,t])=>{if(!by[k]){by[k]=[];ord.push(k)}by[k].push([y,t])});
+const regs=[...new Set(ord.map(k=>Mreg(PL[k])))],b=[...cv.querySelectorAll('.p')].find(x=>x.dataset.n===key),rl=b?Rel(b):'',who=b?`<p class="mpv">${b.querySelector('b').innerHTML}${rl?`<small>${rl}</small>`:''}</p>`:'',uc=b&&b.classList.contains('pr')?'u':'';
+regs.forEach(r=>{MT['p-'+r]={}});ord.forEach((k,i)=>{MT['p-'+Mreg(PL[k])][i+1]={c:uc,h:`<div class="mpr"><b>${i+1}. ${PL[k][2]}</b>${who}<ul>${by[k].map(([y,t])=>`<li>${y?`<i>${y}</i> `:''}${t}</li>`).join('')}</ul><a href="${Mg(k)}" target="_blank" rel="noopener">Apri in Google Maps</a></div>`}});
+return`<h3>Dove visse</h3><div class="mps">${regs.map(r=>`<figure class="mp"><figcaption>${r=='it'&&ord.every(k=>Mreg(PL[k])!='it'||/Gorno$/.test(PL[k][2]))?'A Gorno':MR[r][0]}</figcaption><div class="mpc" data-r="${r}" data-t="p-${r}" data-k="${ord.map((k,i)=>k+':'+(i+1)).filter(x=>Mreg(PL[x.split(':')[0]])==r).join(' ')}"></div></figure>`).join('')}</div><ol class="mpl">${ord.map((k,i)=>`<li><span class="mpn${uc?' u':''}">${i+1}</span><div><b>${PL[k][2]}</b><ul>${by[k].map(([y,t])=>`<li>${y?`<i>${y}</i> `:''}${t}</li>`).join('')}</ul><a href="${Mg(k)}" target="_blank" rel="noopener">Apri in Google Maps</a></div></li>`).join('')}</ol><p class="mpx">I punti segnano la contrada o il paese, non la casa: i numeri di casa degli atti non sono i numeri civici di oggi. Le mappe si ingrandiscono con + e −, con due dita o, dopo un clic, con la rotella; passa sopra un numero per i dettagli.${uc?' Cerchi blu: persona non ancora confermata.':''}</p>`};
 const Mx=(g,z)=>(g+180)/360*256*2**z,My=(a,z)=>{const s=Math.sin(a*Math.PI/180);return(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256*2**z};
-const Mdraw=root=>root.querySelectorAll('.mpc').forEach(c=>{const W=c.clientWidth,H=c.clientHeight,[,zmax,z1]=MR[c.dataset.r],K=c.dataset.k.split(' ').map(x=>x.split(':')),pad=34;if(!W)return;
+const Mstatic=root=>root.querySelectorAll('.mpc').forEach(c=>{const W=c.clientWidth,H=c.clientHeight,[,zmax,z1]=MR[c.dataset.r],K=c.dataset.k.split(' ').map(x=>x.split(':')),pad=34;if(!W)return;
 let z=z1;if(K.length>1)for(z=zmax;z>2;z--){const X=K.map(([k])=>Mx(PL[k][1],z)),Y=K.map(([k])=>My(PL[k][0],z));if(Math.max(...X)-Math.min(...X)<=W-2*pad&&Math.max(...Y)-Math.min(...Y)<=H-2*pad)break}
 const X=K.map(([k])=>Mx(PL[k][1],z)),Y=K.map(([k])=>My(PL[k][0],z)),ox=Math.round((Math.max(...X)+Math.min(...X)-W)/2),oy=Math.round((Math.max(...Y)+Math.min(...Y)-H)/2),n=2**z;
 let h='';for(let tx=Math.floor(ox/256);tx<=Math.floor((ox+W)/256);tx++)for(let ty=Math.max(0,Math.floor(oy/256));ty<=Math.min(n-1,Math.floor((oy+H)/256));ty++)h+=`<img src="https://tile.openstreetmap.org/${z}/${(tx%n+n)%n}/${ty}.png" alt="" style="left:${tx*256-ox}px;top:${ty*256-oy}px">`;
 c.innerHTML=h+K.map(([k,i],j)=>`<a class="mpm" href="${Mg(k)}" target="_blank" rel="noopener" title="${PL[k][2]}" style="left:${Math.round(X[j]-ox)}px;top:${Math.round(Y[j]-oy)}px">${i}</a>`).join('')+'<a class="mpa" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>'});
+const Mdraw=root=>{const Lf=window.L;if(!Lf)return Mstatic(root);root.querySelectorAll('.mpc').forEach(c=>{if(c._lm){c._lm.invalidateSize();return}if(!c.clientWidth)return;
+const[,zmax,z1]=MR[c.dataset.r],K=c.dataset.k.split(' ').map(x=>x.split(':')),T=MT[c.dataset.t]||{};
+const m=Lf.map(c,{scrollWheelZoom:false,zoomSnap:.5});m.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+const pts=K.map(([k,i])=>{const p=PL[k],t=T[i]||{},ll=[p[0],p[1]],pp=Lf.popup({maxWidth:300,autoPanPadding:[16,16]}).setLatLng(ll).setContent(t.h||`<div class="mpr"><b>${p[2]}</b><a href="${Mg(k)}" target="_blank" rel="noopener">Apri in Google Maps</a></div>`),mk=Lf.marker(ll,{icon:Lf.divIcon({className:'mpw',html:`<span class="mpm${t.c?' '+t.c:''}">${i}</span>`,iconSize:[26,26],iconAnchor:[13,13]}),riseOnHover:true}).addTo(m);
+mk.on('mouseover click',()=>{if(!m.hasLayer(pp))pp.openOn(m)});return ll});
+pts.length>1?m.fitBounds(pts,{padding:[40,40],maxZoom:zmax}):m.setView(pts[0],z1);
+m.on('click',()=>m.scrollWheelZoom.enable());c.addEventListener('mouseleave',()=>m.scrollWheelZoom.disable());
+m.on('popupopen',e=>e.popup.getElement().querySelectorAll('.mpg').forEach(g=>g.addEventListener('click',()=>Mpick(+g.dataset.i))));
+c._lm=m})};
 addEventListener('resize',()=>{if(st.open)Mdraw(stb)});
 const Sshow=(key,o)=>{const s=ST[key]||{};
-stn.innerHTML=o.name;stc.textContent=o.ctx||'';
+stb.querySelectorAll('.mpc').forEach(c=>{if(c._lm){c._lm.remove();c._lm=null}});stn.innerHTML=o.name;stc.textContent=o.ctx||'';
 stb.innerHTML=`<div class="sti">${o.face?`<img src="${o.face}" alt="">`:''}<div>${o.dates?`<p class="std">${o.dates}${o.age?` · ${o.age}`:''}</p>`:''}${o.role?`<p class="str">${o.role}</p>`:''}${o.lines&&o.lines.length?`<ul class="stl">${o.lines.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${o.unc?'<p class="stu">Non ancora confermato</p>':''}</div></div>`
 +(o.list||'')
 +(s.v?`<h3>La sua storia</h3><div class="sts">${s.v}</div>`:'')+Mhtml(key)
@@ -1888,6 +1926,16 @@ stb.querySelectorAll('.sdi img').forEach(i=>{const f=()=>{const r=i.naturalWidth
 if(!st.open)st.showModal();st.scrollTop=0;Mdraw(stb);stb.Sk=key;Vset(o.name,s.v?stb.querySelector('.sts'):null)};
 const MA={'Hanušovce':'hanus','Hanusfalva':'hanus','Sečovce':'secovce','Gálszécs':'secovce','Košice':'kosice','Kassa':'kosice','Čaňa':'cana','Csány':'cana','Ždaňa':'zdana','Zsadány':'zdana','Nižný Čaj':'ncaj','Byster':'byster','Bidovce':'bidovce','Vajkovce':'vajk','Rákoš':'rakos','Rákos':'rakos','Bohdanovce':'bohd','Gorno':'gorno','Oneta':'oneta','Cassiglio':'cass','Vertova':'vertova','Széplak':'krasna','Alsó Olsva':'olsva'};
 const Mtop=k=>/, Gorno$/.test(PL[k][2])?'gorno':k;
+const Rrole=b=>{const r=b.querySelector('.ro');if(!r)return'';const c=r.cloneNode(true);c.querySelectorAll('small').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+let RG=null;
+const Rgen=()=>{if(RG)return RG;const bs=[...cv.querySelectorAll('.p')],pos=b=>({x:parseFloat(b.style.left)+b.offsetWidth/2,y:parseFloat(b.style.top)}),nm=b=>b.querySelector('b').textContent.replace(/\u200b/g,'').replace(/\s+/g,' ').toLowerCase().split(' ');
+const G=new Map(),C=new Map(),S=new Map();
+bs.forEach(b=>{const r=Rrole(b),me=b.classList.contains('me');S.set(b,me||/^(?:(?:Forse|Probabile) )?(?:madre|nonna|bisnonna)\b/i.test(r)?'f':'m');if(me)G.set(b,0);else if(/^(Padre|Madre)$/.test(r))G.set(b,1);else if(/^Nonn[oa]\b/.test(r))G.set(b,2);else if(/^Bisnonn[oa]\b/.test(r))G.set(b,3)});
+bs.forEach(b=>{const m=Rrole(b).match(/^(?:(?:Forse|Probabile|Probabilmente) )?(?:padre|madre) di ([^,(]+)/i);if(!m)return;const X=m[1].trim().split(' ')[0].toLowerCase(),p=pos(b);let best=null,bd=1e9;bs.forEach(c=>{if(c===b)return;const q=pos(c);if(q.y<=p.y+120||!nm(c).includes(X))return;const d=q.y-p.y+.3*Math.abs(q.x-p.x);if(d<bd){bd=d;best=c}});C.set(b,best)});
+const gen=b=>{if(G.has(b))return G.get(b);const c=C.get(b);G.set(b,null);const g=c?gen(c):null;G.set(b,g==null?null:g+1);return G.get(b)};bs.forEach(gen);
+return RG={G,S}};
+const RN=['','padre','nonno','bisnonno','trisnonno','quadrisnonno','quinto nonno','sesto nonno','settimo nonno','ottavo nonno','nono nonno'];
+const Rel=b=>{const{G,S}=Rgen(),g=G.get(b);if(!g)return'';let t=RN[g]||'antenato';if(S.get(b)==='f')t=t.replace('padre','madre').replace(/nonno$/,'nonna').replace(/^(quint|sest|settim|ottav|non)o /,'$1a ').replace('antenato','antenata');const r=Rrole(b),f=b.classList.contains('pr')||/^Forse\b/.test(r)?'forse ':/^Probabil/.test(r)?'probabilmente ':'';return`${f}${t} di Laura · generazione ${g}`};
 let MB=[];
 const Mopen=()=>{const live=b=>{const y=((b.querySelector('.dt')||{}).textContent||'').match(/\d{4}/g)||[];return y.length===1&&+y[0]>=1915};
 const by={},us={},ord=[],uord=[];MB=[];let none=0;
@@ -1895,17 +1943,21 @@ cv.querySelectorAll('.p').forEach(b=>{if(live(b))return;const key=b.dataset.n,L=
 if(L&&L.length){k=Mtop(L[0][0]);kind=/^Nasce/.test(L[0][2])?'n':'v';[...new Set(L.map(([q])=>q))].forEach(q=>{if(Mreg(PL[q])==='us'){if(!us[q]){us[q]=[];uord.push(q)}us[q].push([b,'v'])}})}
 else for(const t of [...b.querySelectorAll('small')].map(x=>x.textContent)){const m=t.match(/^(Nat[oa]|Battezzat[oa]|Visse|Vissero|Viveva|Abitava|Veniva)\b/);if(!m)continue;const a=Object.keys(MA).find(a=>t.includes(a));if(a){k=MA[a];kind=/^(Nat|Batt)/.test(m[1])?'n':'v';break}}
 if(!k||!PL[k]){none++;return}if(Mreg(PL[k])==='us')return;if(!by[k]){by[k]=[];ord.push(k)}by[k].push([b,kind])});
-const btn=([b,kind])=>{MB.push(b);const d=Sp((b.querySelector('.dt')||{}).textContent).replace(/<[^>]*>/g,'');return`<li><button type="button" class="mpp${kind=='v'?' v':''}" data-i="${MB.length-1}">${b.querySelector('b').innerHTML}${d?` <small>${d}</small>`:''}</button></li>`};
-const sec=(r,keys,map,title,sub)=>{if(!keys.length)return'';keys.sort((a,b)=>map[b].length-map[a].length);
-return`<h3 class="mph">${title}</h3>${sub?`<p class="mpi">${sub}</p>`:''}<div class="mps"><figure class="mp"><figcaption>${MR[r][0]}</figcaption><div class="mpc" data-r="${r}" data-k="${keys.map((k,i)=>k+':'+(i+1)).join(' ')}"></div></figure></div><ol class="mpl">${keys.map((k,i)=>`<li><span class="mpn">${i+1}</span><div><b>${PL[k][2]} <small>· ${map[k].length} ${map[k].length==1?'persona':'persone'}</small></b><ul class="mpq">${map[k].map(btn).join('')}</ul><a href="${Mg(k)}" target="_blank" rel="noopener">Apri in Google Maps</a></div></li>`).join('')}</ol>`};
+const btn=([b,kind])=>{MB.push(b);const d=Sp((b.querySelector('.dt')||{}).textContent).replace(/<[^>]*>/g,''),rl=Rel(b).replace(/ di Laura · generazione \d+$/,'');return`<li><button type="button" class="mpp${kind=='v'?' v':''}${b.classList.contains('pr')?' u':''}" data-i="${MB.length-1}">${b.querySelector('b').innerHTML}${d||rl?` <small>${[d,rl].filter(Boolean).join(' · ')}</small>`:''}</button></li>`};
+const sec=(r,keys,map,title,sub)=>{if(!keys.length)return'';keys.sort((a,b)=>map[b].length-map[a].length);const T=MT['o-'+r]={};
+keys.forEach((k,i)=>{const ps=map[k],u=ps.filter(([b])=>b.classList.contains('pr')).length;T[i+1]={c:u===ps.length?'u':u?'h':'',h:`<div class="mpr"><b>${i+1}. ${PL[k][2]}</b><small>${ps.length} ${ps.length==1?'persona':'persone'}</small><ul>${ps.map(([b])=>{MB.push(b);const rl=Rel(b);return`<li><button type="button" class="mpg${b.classList.contains('pr')?' u':''}" data-i="${MB.length-1}">${b.querySelector('b').innerHTML}</button>${rl?`<small>${rl}</small>`:''}</li>`}).join('')}</ul><a href="${Mg(k)}" target="_blank" rel="noopener">Apri in Google Maps</a></div>`}});
+return`<h3 class="mph">${title}</h3>${sub?`<p class="mpi">${sub}</p>`:''}<div class="mps"><figure class="mp"><figcaption>${MR[r][0]}</figcaption><div class="mpc" data-r="${r}" data-t="o-${r}" data-k="${keys.map((k,i)=>k+':'+(i+1)).join(' ')}"></div></figure></div><ol class="mpl">${keys.map((k,i)=>`<li><span class="mpn${T[i+1].c=='u'?' u':''}">${i+1}</span><div><b>${PL[k][2]} <small>· ${map[k].length} ${map[k].length==1?'persona':'persone'}</small></b><ul class="mpq">${map[k].map(btn).join('')}</ul><a href="${Mg(k)}" target="_blank" rel="noopener">Apri in Google Maps</a></div></li>`).join('')}</ol>`};
 const it=ord.filter(k=>Mreg(PL[k])==='it'),sk=ord.filter(k=>Mreg(PL[k])==='sk'),nI=it.reduce((a,k)=>a+by[k].length,0),nS=sk.reduce((a,k)=>a+by[k].length,0),nU=new Set(uord.flatMap(k=>us[k].map(([b])=>b))).size;
-const html=`<div class="mpo"><p class="mpi">Il primo luogo noto di ogni persona dell’albero: dove nacque o, se non si sa, dove visse. Un riquadro pieno vuol dire nato lì, uno tratteggiato vissuto lì. Tocca un nome per vederlo nell’albero.</p><div class="mps"><figure class="mp"><figcaption>Le due terre della famiglia</figcaption><div class="mpc" data-r="eu" data-k="gorno:I kosice:S"></div></figure></div><ul class="mpt"><li><span class="mpn">I</span><span><b>Italia</b>, lato Guerinoni: ${nI} persone</span></li><li><span class="mpn">S</span><span><b>Slovacchia</b>, allora Regno d’Ungheria, lato Fodor, Azari e Balla: ${nS} persone</span></li>${nU?`<li><span class="mpn mpu">A</span><span><b>America</b>: ${nU} ${nU==1?'persona partì':'persone partirono'}</span></li>`:''}</ul>`
+MT['o-eu']={I:{h:`<div class="mpr"><b>Italia</b><small>Lato Guerinoni: ${nI} persone, quasi tutte di Gorno</small></div>`},S:{h:`<div class="mpr"><b>Slovacchia, allora Regno d’Ungheria</b><small>Lato Fodor, Azari e Balla: ${nS} persone, nei paesi intorno a Košice</small></div>`},A:{h:`<div class="mpr"><b>America</b><small>${nU} ${nU==1?'persona partì':'persone partirono'}: ${uord.map(k=>PL[k][2]).join(', ')}</small></div>`}};
+const html=`<div class="mpo"><p class="mpi">Il primo luogo noto di ogni persona dell’albero: dove nacque o, se non si sa, dove visse. Le mappe si ingrandiscono con + e −, con due dita o, dopo un clic, con la rotella. Passa sopra un numero (o toccalo) per vedere chi c’era, il grado di parentela con Laura e la generazione, contata da Laura: 1 i genitori, 2 i nonni, 3 i bisnonni e così via. Tocca un nome nella mappa per aprire la sua storia. Cerchio blu: persone non ancora confermate; metà blu: alcune sì e alcune no. Nell’elenco sotto ogni mappa un riquadro pieno vuol dire nato lì, uno tratteggiato vissuto lì; tocca un nome per vederlo nell’albero.</p><div class="mps"><figure class="mp"><figcaption>Le terre della famiglia: Italia, Slovacchia e America</figcaption><div class="mpc" data-r="eu" data-t="o-eu" data-k="gorno:I kosice:S${nU&&uord[0]?` ${uord[0]}:A`:''}"></div></figure></div><ul class="mpt"><li><span class="mpn">I</span><span><b>Italia</b>, lato Guerinoni: ${nI} persone</span></li><li><span class="mpn">S</span><span><b>Slovacchia</b>, allora Regno d’Ungheria, lato Fodor, Azari e Balla: ${nS} persone</span></li>${nU?`<li><span class="mpn mpu">A</span><span><b>America</b>: ${nU} ${nU==1?'persona partì':'persone partirono'}</span></li>`:''}</ul>`
 +sec('it',it,by,'Italia','Il lato Guerinoni: quasi tutti di Gorno, in Val del Riso, in provincia di Bergamo, e dei paesi vicini.')
 +sec('sk',sk,by,'Slovacchia, allora Regno d’Ungheria','Il lato Fodor, Azari e Balla: paesi intorno a Košice. Fino al 1918 erano nel Regno d’Ungheria, per questo i registri li scrivono in ungherese: il nome ungherese è tra parentesi.')
 +sec('us',uord,us,'America','Chi partì per l’America, e dove visse.')
 +`<p class="mpx">${none} persone dell’albero non hanno ancora un luogo noto. Le persone viventi non sono sulla mappa. I punti segnano il paese, non la casa.</p></div>`;
 Sshow('Mappa: da dove vengono',{name:'Da dove vengono',list:html});stb.Ssb=null};
 document.getElementById('mb').addEventListener('click',Mopen);
+const Mpick=i=>{const b=MB[i];if(!b)return;setTimeout(()=>{Pbox(b);stb.insertAdjacentHTML('afterbegin','<p class="mpk"><button type="button" class="mpb">← Torna alla mappa</button></p>');st.scrollTop=0},0)};
+stb.addEventListener('click',e=>{if(e.target.closest('.mpb'))Mopen()});
 stb.addEventListener('click',e=>{const p=e.target.closest('.mpp');if(!p)return;const b=MB[+p.dataset.i];if(!b)return;st.close();if(!(window.Qbox&&Qbox(b)))b.scrollIntoView({block:'center',inline:'center'})});
 
 const Pbox=b=>{const ro=b.querySelector('.ro'),c=ro?ro.cloneNode(true):document.createElement('span'),lines=[...c.querySelectorAll('small')].map(x=>{x.remove();return x.innerHTML});
