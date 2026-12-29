@@ -547,6 +547,9 @@ const d0=matchMedia('(pointer:coarse)').matches?devicePixelRatio:devicePixelRati
 const zoom=(n,ax=vp.clientWidth/2,ay=vp.clientHeight/2)=>{n=Math.max(Math.min(fit(),.9),Math.min(2.2,n));const ox=(vp.scrollLeft+ax-sz.offsetLeft)/k,oy=(vp.scrollTop+ay)/k;k=n;sz.style.width=W*k+'px';sz.style.height=H*k+'px';cv.style.transform=`scale(${k})`;lv();cv.style.setProperty('--n',Math.max(20,Math.min(28,13/k))+'px');vp.scrollLeft=ox*k-ax+sz.offsetLeft;vp.scrollTop=oy*k-ay};
 const start=()=>{zoom(Math.max(fit(),.64));vp.scrollLeft=cx*k-vp.clientWidth/2;vp.scrollTop=vp.scrollHeight};
 start();const ro=new ResizeObserver(()=>{if(!touched)start()});ro.observe(vp);
+/* refresh: ricorda zoom e posizione dell'albero nella scheda del browser */
+try{const v=JSON.parse(sessionStorage.getItem('ftz')||'null');if(v&&v.k){touched=true;zoom(v.k);vp.scrollLeft=v.l;vp.scrollTop=v.t}}catch(e){}
+addEventListener('pagehide',()=>{try{touched?sessionStorage.setItem('ftz',JSON.stringify({k,l:vp.scrollLeft,t:vp.scrollTop})):sessionStorage.removeItem('ftz')}catch(e){}});
 zin.onclick=()=>{touched=true;zoom(k<=fit()*1.08?Math.max(.6,k*1.25):k*1.25)};zout.onclick=()=>{touched=true;zoom(k/1.25)};zfit.onclick=()=>{touched=true;zoom(fit())};
 vp.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();touched=true;const q=vp.getBoundingClientRect();zoom(k*Math.exp(-e.deltaY*.005),e.clientX-q.left,e.clientY-q.top)}},{passive:false});
 const up=d=>{const m=vp.getBoundingClientRect().top;if(d<0&&m<0){scrollBy(0,Math.max(d,m-12));return true}return false};
@@ -2402,7 +2405,7 @@ const html=`<div class="mpo"><p class="mpi">Il primo luogo noto di ogni persona 
 +sec('sk',sk,by,'Slovacchia, allora Regno d’Ungheria','Il lato Fodor, Azari e Balla: paesi intorno a Košice. Fino al 1918 erano nel Regno d’Ungheria, per questo i registri li scrivono in ungherese: il nome ungherese è tra parentesi.')
 +sec('us',uord,us,'America','Chi partì per l’America, e dove visse.')
 +`<p class="mpx">${none} persone dell’albero non hanno ancora un luogo noto. Le persone viventi non sono sulla mappa. I punti segnano il paese, non la casa.</p></div>`;
-Sshow('Mappa: da dove vengono',{name:'Da dove vengono',list:html});stb.Ssb=null};
+Sshow('Mappa: da dove vengono',{name:'Da dove vengono',list:html});stb.Ssb=null;stb.Sv={t:'m'}};
 document.getElementById('mb').addEventListener('click',Mopen);
 const Mpick=i=>{const b=MB[i];if(!b)return;setTimeout(()=>{Pbox(b);stb.insertAdjacentHTML('afterbegin','<p class="mpk"><button type="button" class="mpb">← Torna alla mappa</button></p>');st.scrollTop=0},0)};
 stb.addEventListener('click',e=>{if(e.target.closest('.mpb'))Mopen()});
@@ -2410,13 +2413,13 @@ stb.addEventListener('click',e=>{const p=e.target.closest('.mpp');if(!p)return;c
 
 const Pbox=b=>{const ro=b.querySelector('.ro'),c=ro?ro.cloneNode(true):document.createElement('span'),lines=[...c.querySelectorAll('small')].map(x=>{x.remove();return x.innerHTML});
 [...b.children].filter(x=>x.tagName==='SMALL').forEach(x=>lines.push(x.innerHTML));
-Sshow(b.dataset.n,{name:b.querySelector('b').innerHTML,dates:Sp(b.querySelector('.dt')?.textContent),age:b.querySelector('.agb')?.textContent||'',role:c.innerHTML.trim(),lines,face:b.querySelector('.face')?.getAttribute('src'),signs:[...b.querySelectorAll('.fs img')].map(i=>i.getAttribute('src')),k:(b.getAttribute('href')||'').slice(1)})};
+Sshow(b.dataset.n,{name:b.querySelector('b').innerHTML,dates:Sp(b.querySelector('.dt')?.textContent),age:b.querySelector('.agb')?.textContent||'',role:c.innerHTML.trim(),lines,face:b.querySelector('.face')?.getAttribute('src'),signs:[...b.querySelectorAll('.fs img')].map(i=>i.getAttribute('src')),k:(b.getAttribute('href')||'').slice(1)});stb.Sv={t:'p',n:b.dataset.n,i:[...cv.querySelectorAll('.p')].filter(x=>x.dataset.n===b.dataset.n).indexOf(b)}};
 const Rget=r=>{const c=r.cloneNode(true),ag=c.querySelector('.aga');c.querySelectorAll('img,.aga').forEach(x=>x.remove());const sm=[...c.querySelectorAll('small')].map(x=>{x.remove();return x.innerHTML.replace(/<br\s*\/?>/g,' ')});
 return{name:c.textContent.trim().replace(/\s*\?$/,''),dates:Sp(sm[0]),age:ag?ag.textContent.replace(/^\s*·\s*/,''):'',lines:sm.slice(1),face:r.querySelector('img.sf')?.getAttribute('src'),unc:r.classList.contains('unc')}};
 const Rows=sb=>[...sb.children].flatMap(x=>x.tagName!=='SPAN'?[]:x.classList.contains('cpl')?[...x.children]:[x]);
-const Rshow=(r,sb)=>{const t=sb.querySelector(':scope>b').textContent,o=Rget(r);o.ctx=t;o.k=(sb.getAttribute('href')||'').slice(1);Sshow(t+'|'+o.name,o)};
+const Rshow=(r,sb)=>{const t=sb.querySelector(':scope>b').textContent,o=Rget(r);o.ctx=t;o.k=(sb.getAttribute('href')||'').slice(1);Sshow(t+'|'+o.name,o);stb.Sv={t:'r',s:t,n:o.name}};
 const Bshow=sb=>{const t=sb.querySelector(':scope>b').textContent,R=Rows(sb),note=sb.querySelector(':scope>em');
-Sshow(t,{name:t,k:(sb.getAttribute('href')||'').slice(1),list:`<ul class="stw">${R.map((r,j)=>{const o=Rget(r);return`<li><button type="button" data-j="${j}"><b>${o.name}${o.unc?' ?':''}</b><small>${[o.dates,...o.lines].filter(Boolean).join(' · ')}</small></button></li>`}).join('')}</ul>${note?`<p class="st0">${note.innerHTML}</p>`:''}`});stb.Ssb=sb};
+Sshow(t,{name:t,k:(sb.getAttribute('href')||'').slice(1),list:`<ul class="stw">${R.map((r,j)=>{const o=Rget(r);return`<li><button type="button" data-j="${j}"><b>${o.name}${o.unc?' ?':''}</b><small>${[o.dates,...o.lines].filter(Boolean).join(' · ')}</small></button></li>`}).join('')}</ul>${note?`<p class="st0">${note.innerHTML}</p>`:''}`});stb.Ssb=sb;stb.Sv={t:'b',s:t}};
 cv.addEventListener('click',e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;const t=e.target,p=t.closest('.p');
 if(p){e.preventDefault();Pbox(p);return}
 const sb=t.closest('.sib');if(!sb)return;e.preventDefault();
@@ -2426,7 +2429,7 @@ stb.addEventListener('click',e=>{const w=e.target.closest('.stw button');if(w&&s
 const b=e.target.closest('.sdi');if(b){const i=b.querySelector('img'),bw=document.getElementById('bw');bw.querySelectorAll('.hl').forEach(x=>x.remove());bw.insertAdjacentHTML('beforeend',Shl(JSON.parse(b.dataset.hl||'[]')));bi.src=i.getAttribute('src');bi.alt=i.alt;bc.textContent=b.closest('figure').querySelector('figcaption b').textContent;document.getElementById('big').showModal()}
 if(e.target.closest('.stk a'))st.close()});
 document.getElementById('stx').addEventListener('click',()=>st.close());
-st.addEventListener('close',()=>{stb.Ssb=null});
+st.addEventListener('close',()=>{stb.Ssb=null;if(!st.open)stb.Sv=null});
 /* voce: legge la storia con la voce italiana del browser, frase per frase */
 const SS=window.speechSynthesis,sta=document.getElementById('sta'),sap=document.getElementById('sap'),sac=document.getElementById('sac'),sar=document.getElementById('sar'),sat=document.getElementById('sat'),sav=document.getElementById('sav');
 let VV=null,VL=[],Vi=0,Vg=0,Vt0=0,Vplay=false,Vcps=14,Vint=0,Verr=0;
@@ -2460,5 +2463,12 @@ sar.addEventListener('change',()=>{Vseek(sar.value/1000*Vtot(),0);sar.blur()});
 sav.addEventListener('change',()=>{if(Vplay)Vspeak();Vui()});
 st.addEventListener('close',Vstop);
 addEventListener('pagehide',()=>{if(SS)SS.cancel()});
+/* refresh: riapre la stessa finestra, allo stesso punto */
+addEventListener('pagehide',()=>{try{st.open&&stb.Sv?sessionStorage.setItem('ftp',JSON.stringify(Object.assign({y:st.scrollTop},stb.Sv))):sessionStorage.removeItem('ftp')}catch(e){}});
+try{const v=JSON.parse(sessionStorage.getItem('ftp')||'null');if(v){let ok=1;
+if(v.t==='p'){const b=[...cv.querySelectorAll('.p')].filter(x=>x.dataset.n===v.n)[v.i||0];if(b)Pbox(b);else ok=0}
+else if(v.t==='m')Mopen();
+else{const sb=[...cv.querySelectorAll('.sib')].find(x=>x.querySelector(':scope>b')?.textContent===v.s);if(!sb)ok=0;else if(v.t==='b')Bshow(sb);else{const r=Rows(sb).find(x=>Rget(x).name===v.n);if(r)Rshow(r,sb);else ok=0}}
+if(ok&&v.y){const f=()=>{st.scrollTop=v.y};requestAnimationFrame(f);addEventListener('load',f,{once:true})}}}catch(e){}
 }
 </script></body></html>
