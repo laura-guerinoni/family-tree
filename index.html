@@ -2672,14 +2672,18 @@ stb.addEventListener('click',e=>{const b=e.target.closest('.stp .fb');if(!b)retu
 const Scog=n=>{const w=(n||'').replace(/<[^>]*>/g,' ').replace(/[\u200b-\u200d\ufeff]/g,'').split(/\s+(?:ved\.|in)\s+|\(/)[0].split(/[\s,]+/).map(x=>x.replace(/ová$/,'').replace(/^Guarinoni$/,'Guerinoni')).filter(x=>x.length>2),seen=new Set,out=[];
 document.querySelectorAll('article dt').forEach(d=>{const t=d.textContent;if(!t.startsWith('Il cognome ')||seen.has(t))return;const v=t.slice(11).split(' o ');if(v.some(x=>w.some(y=>y===x||(y.length>3&&x.startsWith(y))))){seen.add(t);out.push(d.nextElementSibling.innerHTML)}});
 return out.length?`<h3>${out.length>1?'I cognomi':'Il cognome'}</h3>${out.map(h=>`<p>${h}</p>`).join('')}`:''};
-const Sshow=(key,o)=>{const s=ST[key]||{};
+/* il testo della scheda in fondo alla pagina, per le finestre che non hanno ancora una storia */
+const Sart=(k,cog)=>{const a=k&&document.getElementById(k);if(!a||a.tagName!=='ARTICLE')return'';const t=document.createElement('template');t.innerHTML=a.innerHTML;const c=t.content;
+c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.querySelectorAll('.firme').forEach(x=>x.remove());
+c.querySelectorAll('dl>div').forEach(d=>{const dt=d.querySelector('dt'),dd=d.querySelector('dd');if(dt&&dd&&dt.textContent.startsWith('Il cognome ')&&cog.includes(dd.innerHTML))d.remove()});return'<p class="st0">Dalla scheda in fondo alla pagina:</p>'+t.innerHTML};
+const Sshow=(key,o)=>{const s=ST[key]||{},SA=o.emb&&!s.v&&!(s.d&&s.d.length)?Sart(o.k,Scog(o.name)):'';
 stb.querySelectorAll('.mpc').forEach(c=>{if(c._lm){c._lm.remove();c._lm=null}});stn.innerHTML=o.name;stc.textContent=o.ctx||'';
 stb.innerHTML=`<div class="sti">${o.faces&&o.faces.length>1?`<span class="stp${o.fw?' nat':''}"${o.fw?` style="--w:${o.fw}"`:''}>${o.faces.map((f,i)=>{const x=o.fx&&o.fx[i]||['',''];return`<img src="${f}" alt=""${x[1]?` style="${x[1]}"`:''} class="${(x[0]+(f===o.face?'':' off')).trim()}">`}).join('')}<button type="button" class="fb" data-d="-1" aria-label="Foto precedente">‹</button><button type="button" class="fb" data-d="1" aria-label="Foto successiva">›</button></span>`:o.face?`<img src="${o.face}" alt="">`:''}<div>${o.dates?`<p class="std">${o.dates}${o.age?` · ${o.age}`:''}</p>`:''}${o.role?`<p class="str">${o.role}</p>`:''}${o.lines&&o.lines.length?`<ul class="stl">${o.lines.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${o.unc?'<p class="stu">Non ancora confermato</p>':''}</div></div>`
 +(o.list||'')
-+(s.v?`<h3>La sua storia</h3><div class="sts">${s.v}</div>`:'')+Mhtml(key,o.unc)+(o.list?'':Scog(o.name))
++(s.v?`<h3>La sua storia</h3><div class="sts">${s.v}</div>`:SA?`<div class="sts sta">${SA}</div>`:'')+Mhtml(key,o.unc)+(o.list?'':Scog(o.name))
 +(o.signs&&o.signs.length?`<h3>Firme</h3><div class="stf">${o.signs.map(i=>`<img src="${i}" alt="Firma">`).join('')}</div>`:'')
 +(s.d&&s.d.length?`<h3>Documenti</h3>${s.d.map(Sdoc).join('')}`:'')
-+(!o.list&&!s.v&&!(s.d&&s.d.length)?'<p class="st0">La sua storia e i suoi documenti non sono ancora in questa finestra: per ora sono nella scheda più in basso.</p>':'')
++(!o.list&&!s.v&&!(s.d&&s.d.length)&&!SA?'<p class="st0">La sua storia e i suoi documenti non sono ancora in questa finestra: per ora sono nella scheda più in basso.</p>':'')
 +(o.k?`<p class="stk"><a href="#${o.k}">Leggi la scheda completa</a></p>`:'');
 stb.querySelectorAll('.sdi img').forEach(i=>{const f=()=>{const r=i.naturalWidth/i.naturalHeight;if(r)i.closest('.sdi').style.flex=`${r} 1 ${Math.round(r*330)}px`};i.complete?f():i.addEventListener('load',f)});
 if(!st.open)st.showModal();st.scrollTop=0;Mdraw(stb);stb.Sk=key;Vset(o.name,s.v?stb.querySelector('.sts'):null)};
@@ -2724,7 +2728,7 @@ stb.addEventListener('click',e=>{const p=e.target.closest('.mpp');if(!p)return;c
 
 const Pbox=b=>{const ro=b.querySelector('.ro'),c=ro?ro.cloneNode(true):document.createElement('span'),lines=[...c.querySelectorAll('small')].map(x=>{x.remove();return x.innerHTML});
 [...b.children].filter(x=>x.tagName==='SMALL').forEach(x=>lines.push(x.innerHTML));
-const _n=b.dataset.n,_y=(/\d{4}/.exec(b.querySelector('.dt')?.textContent||'')||[''])[0];Sshow((_y&&ST[_n+'|'+_y])?_n+'|'+_y:_n,{name:b.querySelector('b').innerHTML,dates:Sp(b.querySelector('.dt')?.textContent),age:b.querySelector('.agb')?.textContent||'',role:c.innerHTML.trim(),lines,face:b.querySelector('.face:not(.off)')?.getAttribute('src'),faces:[...b.querySelectorAll('.face')].map(i=>i.getAttribute('src')),fx:[...b.querySelectorAll('.face')].map(i=>[(i.classList.contains('nat')?' nat':'')+(i.classList.contains('ov')?' ov':''),i.getAttribute('style')||'']),fw:b.querySelector('.fcs.nat')?.style.getPropertyValue('--w')||'',signs:[...b.querySelectorAll('.fs img')].map(i=>i.getAttribute('src')),k:(b.getAttribute('href')||'').slice(1)});stb.Sv={t:'p',n:b.dataset.n,i:[...cv.querySelectorAll('.p')].filter(x=>x.dataset.n===b.dataset.n).indexOf(b)}};
+const _n=b.dataset.n,_y=(/\d{4}/.exec(b.querySelector('.dt')?.textContent||'')||[''])[0];Sshow((_y&&ST[_n+'|'+_y])?_n+'|'+_y:_n,{name:b.querySelector('b').innerHTML,dates:Sp(b.querySelector('.dt')?.textContent),age:b.querySelector('.agb')?.textContent||'',role:c.innerHTML.trim(),lines,face:b.querySelector('.face:not(.off)')?.getAttribute('src'),faces:[...b.querySelectorAll('.face')].map(i=>i.getAttribute('src')),fx:[...b.querySelectorAll('.face')].map(i=>[(i.classList.contains('nat')?' nat':'')+(i.classList.contains('ov')?' ov':''),i.getAttribute('style')||'']),fw:b.querySelector('.fcs.nat')?.style.getPropertyValue('--w')||'',signs:[...b.querySelectorAll('.fs img')].map(i=>i.getAttribute('src')),k:(b.getAttribute('href')||'').slice(1),emb:1});stb.Sv={t:'p',n:b.dataset.n,i:[...cv.querySelectorAll('.p')].filter(x=>x.dataset.n===b.dataset.n).indexOf(b)}};
 const Rget=r=>{const c=r.cloneNode(true),ag=c.querySelector('.aga');c.querySelectorAll('img,.aga').forEach(x=>x.remove());const sm=[...c.querySelectorAll('small')].map(x=>{x.remove();return x.innerHTML.replace(/<br\s*\/?>/g,' ')});
 return{name:c.textContent.trim().replace(/\s*\?$/,''),dates:Sp(sm[0]),age:ag?ag.textContent.replace(/^\s*·\s*/,''):'',lines:sm.slice(1),face:r.querySelector('img.sf')?.getAttribute('src'),unc:r.classList.contains('unc')}};
 const Rows=sb=>[...sb.children].flatMap(x=>x.tagName!=='SPAN'?[]:x.classList.contains('cpl')?[...x.children]:[x]);
@@ -2743,7 +2747,8 @@ let r=t;while(r&&r!==sb&&!(r.tagName==='SPAN'&&(r.parentNode===sb||r.parentNode.
 if(r&&r!==sb&&!r.classList.contains('cpl'))Rshow(r,sb);else Bshow(sb)});
 stb.addEventListener('click',e=>{const w=e.target.closest('.stw button');if(w&&stb.Ssb){Rshow(Rows(stb.Ssb)[+w.dataset.j],stb.Ssb);return}
 const b=e.target.closest('.sdi');if(b){const i=b.querySelector('img'),bw=document.getElementById('bw');bw.querySelectorAll('.hl').forEach(x=>x.remove());bw.insertAdjacentHTML('beforeend',Shl(JSON.parse(b.dataset.hl||'[]')));bi.src=i.getAttribute('src');bi.alt=i.alt;bc.textContent=b.closest('figure').querySelector('figcaption b').textContent;document.getElementById('big').showModal()}
-if(e.target.closest('.stk a'))st.close()});
+const sh=e.target.closest('.sta .sh');if(sh){const i=sh.querySelector('img'),bw=document.getElementById('bw');bw.querySelectorAll('.hl').forEach(x=>x.remove());bi.src=i.getAttribute('src');bi.alt=i.alt;bc.textContent=sh.innerText;document.getElementById('big').showModal();return}
+if(e.target.closest('.stk a,a[href^="#"]'))st.close()});
 document.getElementById('stx').addEventListener('click',()=>st.close());
 st.addEventListener('close',()=>{stb.Ssb=null;if(!st.open)stb.Sv=null});
 /* voce: legge la storia con la voce italiana del browser, frase per frase */
